@@ -1,0 +1,82 @@
+{
+  "title": "Transformer Core Mechanism",
+  "direction": "lr",
+  "nodes": [
+    {
+      "id": "input_tokens",
+      "type": "external",
+      "label": "Input Tokens"
+    },
+    {
+      "id": "embed_pos",
+      "type": "stage",
+      "label": "Embed + Position"
+    },
+    {
+      "id": "mhsa",
+      "type": "stage",
+      "label": "Multi-Head Self-Attn",
+      "sub": "Q,K,V projections"
+    },
+    {
+      "id": "add_norm1",
+      "type": "stage",
+      "label": "Add & Norm"
+    },
+    {
+      "id": "ffn",
+      "type": "stage",
+      "label": "Feed-Forward Net",
+      "sub": "Expand 4x then project"
+    },
+    {
+      "id": "add_norm2",
+      "type": "stage",
+      "label": "Add & Norm"
+    },
+    {
+      "id": "output",
+      "type": "store",
+      "label": "Contextual Repr"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input_tokens",
+      "to": "embed_pos",
+      "kind": "flow"
+    },
+    {
+      "from": "embed_pos",
+      "to": "mhsa",
+      "kind": "flow",
+      "primary": true
+    },
+    {
+      "from": "mhsa",
+      "to": "add_norm1",
+      "kind": "flow"
+    },
+    {
+      "from": "add_norm1",
+      "to": "ffn",
+      "kind": "flow"
+    },
+    {
+      "from": "ffn",
+      "to": "add_norm2",
+      "kind": "flow"
+    },
+    {
+      "from": "add_norm2",
+      "to": "output",
+      "kind": "flow"
+    },
+    {
+      "from": "add_norm2",
+      "to": "mhsa",
+      "kind": "feedback",
+      "label": "Next Layer"
+    }
+  ]
+}
