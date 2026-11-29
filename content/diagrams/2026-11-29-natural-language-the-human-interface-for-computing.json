@@ -1,0 +1,74 @@
+{
+  "title": "Natural Language Processing Core Mechanism",
+  "direction": "lr",
+  "nodes": [
+    {
+      "id": "text_corpus",
+      "type": "store",
+      "label": "Text Corpus"
+    },
+    {
+      "id": "tokenize",
+      "type": "stage",
+      "label": "Tokenize"
+    },
+    {
+      "id": "embed",
+      "type": "stage",
+      "label": "Embed Tokens"
+    },
+    {
+      "id": "self_attention",
+      "type": "model",
+      "label": "Self-Attention"
+    },
+    {
+      "id": "predict",
+      "type": "stage",
+      "label": "Predict Next Token"
+    },
+    {
+      "id": "pretrain",
+      "type": "stage",
+      "label": "Pretraining"
+    },
+    {
+      "id": "lang_model",
+      "type": "model",
+      "label": "Language Model"
+    }
+  ],
+  "edges": [
+    {
+      "from": "text_corpus",
+      "to": "tokenize",
+      "kind": "flow"
+    },
+    {
+      "from": "tokenize",
+      "to": "embed",
+      "kind": "flow"
+    },
+    {
+      "from": "embed",
+      "to": "self_attention",
+      "kind": "flow"
+    },
+    {
+      "from": "self_attention",
+      "to": "predict",
+      "kind": "flow",
+      "primary": true
+    },
+    {
+      "from": "predict",
+      "to": "pretrain",
+      "kind": "flow"
+    },
+    {
+      "from": "pretrain",
+      "to": "lang_model",
+      "kind": "flow"
+    }
+  ]
+}
