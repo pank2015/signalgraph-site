@@ -1,0 +1,87 @@
+{
+  "title": "Reinforcement Learning Core Loop",
+  "direction": "lr",
+  "nodes": [
+    {
+      "id": "state",
+      "type": "store",
+      "label": "State s",
+      "sub": "Current observation"
+    },
+    {
+      "id": "policy",
+      "type": "model",
+      "label": "Policy π",
+      "sub": "State-action mapping"
+    },
+    {
+      "id": "action",
+      "type": "stage",
+      "label": "Action a",
+      "sub": "Decision output"
+    },
+    {
+      "id": "env",
+      "type": "external",
+      "label": "Environment",
+      "sub": "Dynamics and reward"
+    },
+    {
+      "id": "reward",
+      "type": "store",
+      "label": "Reward r",
+      "sub": "Scalar feedback"
+    },
+    {
+      "id": "next_state",
+      "type": "store",
+      "label": "Next State s'",
+      "sub": "Resulting state"
+    }
+  ],
+  "edges": [
+    {
+      "from": "state",
+      "to": "policy",
+      "kind": "flow",
+      "label": "observed by"
+    },
+    {
+      "from": "policy",
+      "to": "action",
+      "kind": "flow",
+      "label": "selects",
+      "primary": true
+    },
+    {
+      "from": "action",
+      "to": "env",
+      "kind": "flow",
+      "label": "executes in"
+    },
+    {
+      "from": "env",
+      "to": "reward",
+      "kind": "flow",
+      "label": "emits"
+    },
+    {
+      "from": "env",
+      "to": "next_state",
+      "kind": "flow",
+      "label": "transitions to"
+    },
+    {
+      "from": "next_state",
+      "to": "state",
+      "kind": "feedback",
+      "label": "becomes"
+    },
+    {
+      "from": "reward",
+      "to": "policy",
+      "kind": "feedback",
+      "label": "updates"
+    }
+  ]
+}
