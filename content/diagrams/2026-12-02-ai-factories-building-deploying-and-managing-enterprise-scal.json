@@ -1,0 +1,59 @@
+{
+  "title": "AI Factory Core Mechanism",
+  "direction": "lr",
+  "nodes": [
+    {
+      "id": "ingest",
+      "type": "stage",
+      "label": "Data Ingestion"
+    },
+    {
+      "id": "train",
+      "type": "stage",
+      "label": "Training"
+    },
+    {
+      "id": "eval",
+      "type": "stage",
+      "label": "Evaluation"
+    },
+    {
+      "id": "pack",
+      "type": "stage",
+      "label": "Packaging"
+    },
+    {
+      "id": "monitor",
+      "type": "stage",
+      "label": "Monitoring"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ingest",
+      "to": "train",
+      "kind": "flow",
+      "primary": true
+    },
+    {
+      "from": "train",
+      "to": "eval",
+      "kind": "flow"
+    },
+    {
+      "from": "eval",
+      "to": "pack",
+      "kind": "flow"
+    },
+    {
+      "from": "pack",
+      "to": "monitor",
+      "kind": "flow"
+    },
+    {
+      "from": "monitor",
+      "to": "ingest",
+      "kind": "feedback"
+    }
+  ]
+}
