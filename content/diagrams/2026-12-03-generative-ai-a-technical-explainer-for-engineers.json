@@ -1,0 +1,105 @@
+{
+  "title": "Generative AI Core Mechanism: Learn Distribution, Sample Iteratively",
+  "direction": "lr",
+  "nodes": [
+    {
+      "id": "training_data",
+      "type": "store",
+      "label": "Training Corpus",
+      "sub": "Massive dataset {x⁽ⁱ⁾}"
+    },
+    {
+      "id": "mle_objective",
+      "type": "stage",
+      "label": "Max Likelihood Training",
+      "sub": "Maximize Σ log P_θ(x⁽ⁱ⁾)"
+    },
+    {
+      "id": "parameters",
+      "type": "store",
+      "label": "Model Parameters θ",
+      "sub": "Billions of learned weights"
+    },
+    {
+      "id": "learned_dist",
+      "type": "model",
+      "label": "Learned Distribution",
+      "sub": "P_θ(x) — compressed patterns"
+    },
+    {
+      "id": "prompt",
+      "type": "external",
+      "label": "Prompt / Context",
+      "sub": "Input conditioning sequence"
+    },
+    {
+      "id": "next_token",
+      "type": "stage",
+      "label": "Next-Token Prediction",
+      "sub": "P(xₜ | x₁…xₜ₋₁)"
+    },
+    {
+      "id": "sampling",
+      "type": "stage",
+      "label": "Sampling Step",
+      "sub": "Draw token from distribution"
+    },
+    {
+      "id": "generated",
+      "type": "store",
+      "label": "Generated Output",
+      "sub": "New instance x ~ P_θ(x)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "training_data",
+      "to": "mle_objective",
+      "kind": "flow",
+      "label": "Feeds corpus"
+    },
+    {
+      "from": "mle_objective",
+      "to": "parameters",
+      "kind": "flow",
+      "label": "Updates weights",
+      "primary": true
+    },
+    {
+      "from": "parameters",
+      "to": "learned_dist",
+      "kind": "flow",
+      "label": "Encodes P_θ(x)"
+    },
+    {
+      "from": "learned_dist",
+      "to": "next_token",
+      "kind": "flow",
+      "label": "Conditions prediction"
+    },
+    {
+      "from": "prompt",
+      "to": "next_token",
+      "kind": "trigger",
+      "label": "Seeds generation"
+    },
+    {
+      "from": "next_token",
+      "to": "sampling",
+      "kind": "flow",
+      "label": "Yields probabilities"
+    },
+    {
+      "from": "sampling",
+      "to": "generated",
+      "kind": "flow",
+      "label": "Appends token"
+    },
+    {
+      "from": "generated",
+      "to": "next_token",
+      "kind": "feedback",
+      "label": "Feeds back as context"
+    }
+  ]
+}
